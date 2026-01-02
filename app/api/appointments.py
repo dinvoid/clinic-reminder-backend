@@ -9,6 +9,9 @@ from app.crud.appointment import (
     send_appointment_notification,
     schedule_appointment_reminders,
     cancel_appointment_reminders,
+    get_appointments_today,
+    get_appointments_tomorrow
+
 )
 from app.database import get_db
 from typing import List
@@ -20,6 +23,13 @@ router = APIRouter()
 def create_appointment_endpoint(appointment: AppointmentCreate, db: Session = Depends(get_db)):
     return create_appointment(db, appointment)
 
+@router.get("/today", response_model=List[AppointmentRead])
+def get_today_appointments_endpoint(db: Session = Depends(get_db)):
+    return get_appointments_today(db)
+
+@router.get("/tomorrow", response_model=List[AppointmentRead])
+def get_tomorrow_appointments_endpoint(db: Session = Depends(get_db)):
+    return get_appointments_tomorrow(db)
 
 @router.get("/", response_model=List[AppointmentRead])
 def list_appointments_endpoint(db: Session = Depends(get_db)):
@@ -49,3 +59,4 @@ def schedule_reminders(id: int, db: Session = Depends(get_db)):
 @router.delete("/{id}/schedule-reminders", response_model=dict)
 def cancel_reminders(id: int, db: Session = Depends(get_db)):
     return cancel_appointment_reminders(db, id)
+
