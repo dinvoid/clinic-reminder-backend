@@ -1,11 +1,41 @@
 
-from datetime import datetime
+from datetime import datetime, timedelta, time
 from fastapi import HTTPException
 from sqlalchemy.orm import Session
 from app.models.appointment import Appointment, AppointmentStatus
 from app.schemas.appointment import AppointmentCreate
 from app.scheduler import schedule_reminder_jobs  # import scheduler function
 
+def get_available_slots(db: Session, date: datetime.date, slot_minutes: int = 30):
+    """
+    Returns available time slots for a given date between 8:00 AM and 5:00 PM
+    """
+    # Clinic working hours
+    start_hour = 8   # 8 AM
+    end_hour = 17    # 5 PM
+
+    # Generate all slots for the day
+    slots = []
+    current_time = datetime.combine(date, time(hour=start_hour))
+    end_time = datetime.combine(date, time(hour=end_hour))
+
+    while current_time < end_time:
+        slots.append(current_time)
+        current_time += timedelta(minutes=slot_minutes)
+
+    # Get booked appointments for the day
+    booked_appts = db.query(Appointment).filter(
+        Appointment.appointment_datetime >= datetime.combine(date, time.min),
+        Appointment.appointment_datetime < datetime.combine(date, time.max),
+        Appointment.status == AppointmentStatus.SCHEDULED
+    ).all()
+
+    # Remove booked slots
+    booked_times = {appt.appointment_datetime for appt in booked_appts}
+    available_slots = [slot for slot in slots if slot not in booked_times]
+
+    # Return as strings for frontend like "08:00 AM"
+    return [slot.strftime("%I:%M %p") for slot in available_slots]
 
 # Create a new appointment
 def create_appointment(db: Session, appointment: AppointmentCreate):

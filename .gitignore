@@ -1,0 +1,37 @@
+# virtual environments
+venv/
+.venv/
+env/
+
+# Python cache
+__pycache__/
+*.py[cod]
+
+# environment variables
+.env
+.env.*
+
+# logs
+*.log
+
+# test / coverage
+.coverage
+htmlcov/
+.pytest_cache/
+
+# build artifacts
+build/
+dist/
+*.egg-info/
+
+# IDE / OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# database
+*.sqlite3
+
+# alembic
+alembic/versions/*.pyc

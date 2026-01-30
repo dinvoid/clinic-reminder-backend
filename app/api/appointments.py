@@ -1,6 +1,9 @@
 from fastapi import APIRouter, Depends, HTTPException
 from sqlalchemy.orm import Session
+from datetime import date
+from app.database import get_db
 from app.schemas.appointment import AppointmentCreate, AppointmentRead
+
 from app.crud.appointment import (
     create_appointment,
     get_appointment,
@@ -10,13 +13,19 @@ from app.crud.appointment import (
     schedule_appointment_reminders,
     cancel_appointment_reminders,
     get_appointments_today,
-    get_appointments_tomorrow
+    get_appointments_tomorrow,
+    get_available_slots
 
 )
 from app.database import get_db
 from typing import List
 
 router = APIRouter()
+
+@router.get("/available")
+def available_appointments(selected_date: date, db: Session = Depends(get_db)):
+    slots = get_available_slots(db, selected_date)
+    return {"date": selected_date, "available_slots": slots}
 
 
 @router.post("/", response_model=AppointmentRead)

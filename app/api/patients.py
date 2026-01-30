@@ -13,7 +13,7 @@ from typing import List
 router = APIRouter()
 
 
-@router.post("/", response_model=PatientRead)
+@router.post("/new", response_model=PatientRead)
 def create_patient_endpoint(patient: PatientCreate, db: Session = Depends(get_db)):
     return crud_create_patient(db, patient)
 
@@ -23,7 +23,7 @@ def delete_patient_endpoint(patient_id: int, db: Session = Depends(get_db)):
     return delete_patient(db, patient_id)
 
 
-@router.get("/", response_model=List[PatientRead])
+@router.get("/all", response_model=List[PatientRead])
 def get_all_patients_endpoint(db: Session = Depends(get_db)):
     return get_all_patients(db)
 
