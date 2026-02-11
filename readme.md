@@ -1,87 +1,73 @@
-Automated Appointment Reminder System
-Overview
+# Automated Appointment Reminder System
+
+## Overview
 
 This project is a full-stack automation platform built with:
 
+- **Backend:** FastAPI
+- **Database:** PostgreSQL (or compatible SQL DB)
+- **Scheduler:** APScheduler
 
-Backend: FastAPI
+The system allows administrators to create appointments and automatically schedule reminder notifications at exact times.
 
-Database: PostgreSQL (or compatible SQL DB)
-
-Scheduler: APScheduler
-
-The system allows administrators to create appointments and automatically schedule reminder notifications at exact times (e.g., 1 hour before 2:30 PM → reminder runs at 1:30 PM).
+Example:  
+If an appointment is at **2:30 PM**, a 1-hour reminder runs exactly at **1:30 PM**.
 
 Unlike traditional polling systems, this platform schedules reminders as one-time jobs, ensuring efficiency and precision.
 
-Features
-Patient Management
+---
 
-Create new patients
+## Features
 
-Edit patient details
+### Patient Management
 
-Delete patients
+- Create new patients
+- Edit patient details
+- Delete patients
+- View patient list
 
-View patient list
+### Appointment Management
 
-Appointment Management
+- Create appointments
+- Edit appointments
+- Delete appointments
+- Link appointments to patients
 
-Create appointments
+### Automated Reminders
 
-Edit appointments
+- 24-hour reminders
+- 1-hour reminders
+- Custom reminder (minutes before)
+- Exact-time execution (no per-minute checks)
 
-Delete appointments
+### Settings
 
-Link appointments to patients
+- Working hours configuration
+- Default reminder rules
+- Allowed recipient types
+- System-wide automation preferences
 
-Automated Reminders
+---
 
-24-hour reminders
+## Architecture
 
-1-hour reminders
+### Frontend (Vue 3)
 
-Custom reminder (minutes before)
+- Component-based structure
+- Card-style UI
+- Clean flexbox layout
+- API-driven state management
 
-Exact-time execution (no per-minute checks)
+### Backend (FastAPI)
 
-Settings
+- RESTful endpoints
+- SQLAlchemy ORM
+- Clear service layer
+- Separated scheduling logic
 
-Working hours configuration
+### Scheduler (APScheduler)
 
-Default reminder rules
-
-Allowed recipient types
-
-System-wide automation preferences
-
-Architecture
-Frontend (Vue 3)
-
-Component-based structure
-
-Card-style UI
-
-Clean flexbox layout
-
-API-driven state
-
-Backend (FastAPI)
-
-RESTful endpoints
-
-SQLAlchemy ORM
-
-Clear service layer
-
-Separated scheduling logic
-
-Scheduler (APScheduler)
-
-Uses date trigger for one-time jobs
-
-Jobs created at appointment creation
-
-Jobs reloaded on server restart
-
-Idempotent reminder functions
+- Uses `date` trigger for one-time jobs
+- Jobs created at appointment creation
+- Jobs reloaded on server restart
+- Idempotent reminder functions
