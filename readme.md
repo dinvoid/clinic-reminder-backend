@@ -1,31 +1,87 @@
-venv\Scripts\activate
-uvicorn app.main:app --reload
+Automated Appointment Reminder System
+Overview
+
+This project is a full-stack automation platform built with:
 
 
-Appointment Management System
-Automated Scheduling & Email Reminders
-An appointment management platform that simplifies scheduling and automatically notifies patients via email before their visit. By reducing no-shows and manual follow-ups, the system helps clinics operate more efficiently and deliver better patient care.
-select * from appointments;
+Backend: FastAPI
 
-delete from appointments where id=3;
+Database: PostgreSQL (or compatible SQL DB)
 
-select * from patients;
+Scheduler: APScheduler
 
-commit;
+The system allows administrators to create appointments and automatically schedule reminder notifications at exact times (e.g., 1 hour before 2:30 PM → reminder runs at 1:30 PM).
 
-update appointments set appointment_datetime='2025-12-28 15:24:26.115+08' where id=3;
-update patients set email='dincanoybetalmos@gmail.com' where id=3;
-update patients set email='ecbetalmos@gmail.com' where id=4;
+Unlike traditional polling systems, this platform schedules reminders as one-time jobs, ensuring efficiency and precision.
 
-UPDATE appointments 
-SET appointment_datetime = '2025-12-28 14:10:00'  -- UTC time
-WHERE id = 3;
+Features
+Patient Management
 
--- Assume 1-hour reminder
-UPDATE appointments
-SET appointment_datetime = '2025-12-28 23:45:00+08'
-WHERE id = 1;
+Create new patients
 
-select * from appointments;
+Edit patient details
 
-select * from patients p left join appointments a on a.patient_id=p.id ;
+Delete patients
+
+View patient list
+
+Appointment Management
+
+Create appointments
+
+Edit appointments
+
+Delete appointments
+
+Link appointments to patients
+
+Automated Reminders
+
+24-hour reminders
+
+1-hour reminders
+
+Custom reminder (minutes before)
+
+Exact-time execution (no per-minute checks)
+
+Settings
+
+Working hours configuration
+
+Default reminder rules
+
+Allowed recipient types
+
+System-wide automation preferences
+
+Architecture
+Frontend (Vue 3)
+
+Component-based structure
+
+Card-style UI
+
+Clean flexbox layout
+
+API-driven state
+
+Backend (FastAPI)
+
+RESTful endpoints
+
+SQLAlchemy ORM
+
+Clear service layer
+
+Separated scheduling logic
+
+Scheduler (APScheduler)
+
+Uses date trigger for one-time jobs
+
+Jobs created at appointment creation
+
+Jobs reloaded on server restart
+
+Idempotent reminder functions
